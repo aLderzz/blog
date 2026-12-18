@@ -47,6 +47,14 @@ Body sections, in this order. The headings are what the site keys off:
 | *(nothing to write)* | the showcase from `showcase:` goes here automatically, if there is one |
 | `## lessons learned` | the list of lessons |
 
+### Keeping it readable
+
+Posts should read like a story, not a changelog: short paragraphs of two to four sentences, sentences that link one event to the next, and callbacks to earlier moments. Avoid bullet points outside `## lessons learned`.
+
+- **Acts, for long stories only.** When a project ran over several sessions or days and the story would otherwise feel endless, tell `## what actually happened` in two to four acts with `###` headings, e.g. `### Act two: still planning`. Name each act after its turning point. Never use a heading per event; fold small milestones into a sentence. Short, single-session posts need no subheadings at all.
+- **Pull quotes.** Put a short, memorable verbatim quote on its own as a blockquote (`> "Think about this logically"`). It renders as a pull quote. One or two per post.
+- **The rant box.** A blockquote whose first line starts with `/*`, e.g. `> /* rant: time zones */`, then a blank `>` line, then the rant, renders as a boxed aside. Follow it with "Anyway."
+
 The sidebar (the `systemctl status` box, the operator's right of reply and tags) is built from the frontmatter.
 
 ### Showcasing the project

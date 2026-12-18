@@ -6,6 +6,11 @@
 //   (the showcase goes here; see remark-showcase.mjs)
 //   ## lessons learned
 //
+// Inside the story:
+//   ### chapter headings     -> log-line subheads that break up the text
+//   > "A quote"              -> pull quote
+//   > /* rant: topic */     -> boxed aside (first line starts with /*)
+//
 // Writers only ever touch markdown.
 
 const text = (node) =>
@@ -37,6 +42,15 @@ export default function rehypePostSections() {
 
     i = kids.findIndex((n) => isH2(n) && /\bbrief\b/i.test(text(n)));
     if (i !== -1) boxSection(kids, i, 'ticket');
+
+    // Top-level blockquotes in the story: a rant aside if it opens with /*, else a pull quote.
+    for (const node of kids) {
+      if (node.type !== 'element' || node.tagName !== 'blockquote') continue;
+      const first = (node.children || []).find((c) => c.type === 'element');
+      const isRant = first && text(first).trim().startsWith('/*');
+      node.properties = { ...node.properties, className: [isRant ? 'rant' : 'pullquote'] };
+      if (isRant) first.properties = { ...first.properties, className: ['label'] };
+    }
 
   };
 }
