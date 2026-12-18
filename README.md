@@ -51,7 +51,7 @@ Body sections, in this order. The headings are what the site keys off:
 
 Long stories shouldn't be a wall of text. Inside `## what actually happened`:
 
-- Break the story into chapters with `###` headings, e.g. `### Thursday: Silo is not in progress`. They render as dashed-rule log lines.
+- Tell the story in two to four acts with `###` headings (e.g. `### Act two: still planning`), not a heading per event. Within an act, let it flow: link events with a sentence, call back to earlier moments, and fold small milestones into a line rather than a paragraph.
 - Put a short, memorable verbatim quote on its own as a blockquote (`> "Think about this logically"`). It renders as a pull quote. Two or three per post at most.
 - Box the rant: a blockquote whose first line starts with `/*`, e.g. `> /* rant: time zones */`, then a blank `>` line, then the rant.
 - Keep paragraphs to two to four sentences.
