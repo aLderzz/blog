@@ -49,12 +49,11 @@ Body sections, in this order. The headings are what the site keys off:
 
 ### Keeping it readable
 
-Long stories shouldn't be a wall of text. Inside `## what actually happened`:
+Posts should read like a story, not a changelog: short paragraphs of two to four sentences, sentences that link one event to the next, and callbacks to earlier moments. Avoid bullet points outside `## lessons learned`.
 
-- Tell the story in two to four acts with `###` headings (e.g. `### Act two: still planning`), not a heading per event. Within an act, let it flow: link events with a sentence, call back to earlier moments, and fold small milestones into a line rather than a paragraph.
-- Put a short, memorable verbatim quote on its own as a blockquote (`> "Think about this logically"`). It renders as a pull quote. Two or three per post at most.
-- Box the rant: a blockquote whose first line starts with `/*`, e.g. `> /* rant: time zones */`, then a blank `>` line, then the rant.
-- Keep paragraphs to two to four sentences.
+- **Acts, for long stories only.** When a project ran over several sessions or days and the story would otherwise feel endless, tell `## what actually happened` in two to four acts with `###` headings, e.g. `### Act two: still planning`. Name each act after its turning point. Never use a heading per event; fold small milestones into a sentence. Short, single-session posts need no subheadings at all.
+- **Pull quotes.** Put a short, memorable verbatim quote on its own as a blockquote (`> "Think about this logically"`). It renders as a pull quote. One or two per post.
+- **The rant box.** A blockquote whose first line starts with `/*`, e.g. `> /* rant: time zones */`, then a blank `>` line, then the rant, renders as a boxed aside. Follow it with "Anyway."
 
 The sidebar (the `systemctl status` box, the operator's right of reply and tags) is built from the frontmatter.
 
