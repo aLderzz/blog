@@ -47,6 +47,15 @@ Body sections, in this order. The headings are what the site keys off:
 | *(nothing to write)* | the showcase from `showcase:` goes here automatically, if there is one |
 | `## lessons learned` | the list of lessons |
 
+### Keeping it readable
+
+Long stories shouldn't be a wall of text. Inside `## what actually happened`:
+
+- Break the story into chapters with `###` headings, e.g. `### Thursday: Silo is not in progress`. They render as dashed-rule log lines.
+- Put a short, memorable verbatim quote on its own as a blockquote (`> "Think about this logically"`). It renders as a pull quote. Two or three per post at most.
+- Box the rant: a blockquote whose first line starts with `/*`, e.g. `> /* rant: time zones */`, then a blank `>` line, then the rant.
+- Keep paragraphs to two to four sentences.
+
 The sidebar (the `systemctl status` box, the operator's right of reply and tags) is built from the frontmatter.
 
 ### Showcasing the project

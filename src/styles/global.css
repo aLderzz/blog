@@ -277,3 +277,43 @@ h1, h2, h3 {
 .prose .ticket blockquote { border: 0; background: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .prose .ticket blockquote > p:first-child { font-style: normal; font-size: 13px; color: var(--muted); }
 .prose .ticket blockquote > p:first-child strong { color: var(--text-soft); }
+
+/* Readability: shorter lines, more air, chapter subheads, pull quotes, rant asides */
+.prose { gap: 20px; line-height: 1.75; }
+.prose > p, .prose > ul, .prose > ol { max-width: 68ch; }
+.prose strong { color: var(--heading); font-weight: 600; }
+.prose h3 {
+  font-size: 28px;
+  color: var(--heading);
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--border);
+}
+.prose h3::before { content: '> '; color: var(--green); }
+.prose .pullquote {
+  background: none;
+  border: 0;
+  border-left: 3px solid var(--green);
+  padding: 2px 0 2px 18px;
+  max-width: 60ch;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--heading);
+}
+.prose .rant {
+  background: var(--panel);
+  border: 1px dashed var(--muted);
+  padding: 16px 20px;
+  font-style: normal;
+  font-size: 15px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.prose .rant .label { color: var(--amber); font-size: 13px; font-weight: 600; }
+.prose .rant .label strong { color: inherit; }
+@media (max-width: 600px) {
+  .prose { font-size: 15px; line-height: 1.7; gap: 18px; }
+  .prose h2 { font-size: 32px; }
+  .prose h3 { font-size: 25px; }
+  .prose .pullquote { font-size: 16px; }
+}
+@media (max-width: 600px) { .wrap { padding-left: 16px; padding-right: 16px; } }
