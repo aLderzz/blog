@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE, TAGLINE, MARQUEE } from '../consts';
+import { url } from '../lib';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** The home page draws its own big header. */
+  home?: boolean;
+}
+const { title, description = TAGLINE, home = false } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE_TITLE}` : `${SITE_TITLE}: ${TAGLINE}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={url('rss.xml')} />
+    <meta property="og:title" content={title ?? SITE_TITLE} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={title ? 'article' : 'website'} />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#0c0f0d" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {home ? (
+      <div class="marquee" role="marquee" aria-label="Announcement">
+        <span class="marq">{MARQUEE}</span>
+      </div>
+    ) : (
+      <header class="site-header">
+        <div class="wrap site-header-inner">
+          <a class="site-name" href={url('')}>{SITE_TITLE}<span class="blink" aria-hidden="true">_</span></a>
+          <Nav />
+        </div>
+      </header>
+    )}
+    <main id="main" class="wrap main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .site-header { border-bottom: 2px solid var(--border); background: var(--panel); }
+  .site-header-inner {
+    padding-top: 14px; padding-bottom: 14px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px;
+  }
+  .site-name { font-family: var(--font-head); font-size: 34px; line-height: 1; color: var(--green); text-decoration: none; }
+  .site-name:hover { color: var(--green); text-shadow: 0 0 12px rgba(74, 222, 128, 0.4); }
+  .main { padding-top: 36px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 40px; }
+</style>

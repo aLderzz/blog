@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts, url, type Post } from '../../lib';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+  return tags.map((tag) => ({
+    params: { tag },
+    props: { posts: posts.filter((p) => p.data.tags.includes(tag)) },
+  }));
+}
+const { tag } = Astro.params;
+const { posts } = Astro.props as { posts: Post[] };
+---
+<Base title={`#${tag}`} description={`Projects tagged #${tag}.`}>
+  <section class="stack">
+    <div class="sec-head">
+      <h1><span class="prompt">$</span> grep -l "#{tag}" ~/projects/*</h1>
+      <span class="muted">{posts.length} {posts.length === 1 ? 'match' : 'matches'}</span>
+    </div>
+    <div class="cards">{posts.map((post) => <PostCard post={post} />)}</div>
+    <p><a href={url('projects/')}>← all projects</a></p>
+  </section>
+</Base>
+<style>
+  .stack { display: flex; flex-direction: column; gap: 18px; }
+  h1 { font-size: 44px; overflow-wrap: anywhere; }
+  p { margin: 0; }
+</style>

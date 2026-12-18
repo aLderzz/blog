@@ -1,0 +1,18 @@
+---
+import { url, isoDate, type Post } from '../lib';
+interface Props { post: Post; isNew?: boolean }
+const { post, isNew = false } = Astro.props;
+const { title, summary, date, tags, draft } = post.data;
+const href = url(`posts/${post.id}/`);
+---
+<article class:list={['card', { 'is-new': isNew }]}>
+  <div class="card-meta">
+    <span>{isNew ? '-rwxr-xr-x' : '-rw-r--r--'}</span>
+    {draft && <span class="draft-flag">DRAFT</span>}
+    {isNew && !draft && <span class="badge-new blink">NEW!</span>}
+  </div>
+  <h3><a href={href}>{title}</a></h3>
+  <p>{summary}</p>
+  <div class="card-date">{isoDate(date)}{tags.length > 0 && ` · ${tags.map((t) => `#${t}`).join(' ')}`}</div>
+  <a class="card-more" href={href} aria-label={`Read: ${title}`}>cat post.md →</a>
+</article>

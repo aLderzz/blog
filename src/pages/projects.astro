@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { getPosts, url } from '../lib';
+
+const posts = await getPosts();
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+---
+<Base title="projects" description="Every finished project, newest first.">
+  <section class="stack">
+    <div class="sec-head">
+      <h1><span class="prompt">$</span> ls -lt ~/projects</h1>
+      <span class="muted">total {posts.length}</span>
+    </div>
+    {tags.length > 0 && (
+      <p class="tags">grep by tag: {tags.map((t) => <a href={url(`tags/${t}/`)}>#{t}</a>)}</p>
+    )}
+    {posts.length > 0
+      ? <div class="cards">{posts.map((post) => <PostCard post={post} />)}</div>
+      : <p class="muted">total 0. Check back after the operator finishes something.</p>}
+  </section>
+</Base>
+<style>
+  .stack { display: flex; flex-direction: column; gap: 18px; }
+  h1 { font-size: 48px; }
+  .tags { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 14px; color: var(--muted); }
+</style>
