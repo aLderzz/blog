@@ -73,6 +73,12 @@ The sidebar (the `systemctl status` box, the operator's right of reply and tags)
 
 **Scripts** must have hostnames, IPs, usernames and secrets removed before they go anywhere near a post.
 
+## Ramblings
+
+Short daily pieces, separate from the project posts, in `ramblings/`. A scheduled Claude task writes one every night at 03:00 London time and merges its own pull request once the build check passes. They show at `/ramblings/` (themed as `/var/log/ramblings`), have their own feed at `/ramblings/rss.xml`, and stay off the home page and the projects list.
+
+[`RAMBLINGS.md`](RAMBLINGS.md) holds the rules and the nightly procedure the task follows: voice, formats, frontmatter, naming rules, and `ramblings/topics.log`, which stops it repeating a subject. Start from `ramblings/example.md` to write one by hand.
+
 ## Workflow
 
 1. Draft the post on a branch and show it to the operator.
@@ -80,7 +86,7 @@ The sidebar (the `systemctl status` box, the operator's right of reply and tags)
 3. Open a pull request. The workflow builds it as a check.
 4. Merge to `main`. The workflow deploys to GitHub Pages.
 
-Nothing goes straight to `main`.
+Nothing goes straight to `main`. Ramblings follow the same rule, except that the nightly task merges its own pull request (see `RAMBLINGS.md`).
 
 ## One-time GitHub setup
 

@@ -1,0 +1,60 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getRamblings, url, isoDate, readingTime, uptimeLine, type Rambling } from '../../lib';
+
+export async function getStaticPaths() {
+  const ramblings = await getRamblings();
+  return ramblings.map((r, i) => ({
+    params: { id: r.id },
+    props: { rambling: r, older: ramblings[i + 1], newer: ramblings[i - 1] },
+  }));
+}
+
+const { rambling, older, newer } = Astro.props as { rambling: Rambling; older?: Rambling; newer?: Rambling };
+const { Content } = await render(rambling);
+const { title, summary, date, format, tags, mood, exit, draft } = rambling.data;
+---
+<Base title={title} description={summary}>
+  <article class="rambling">
+    <pre class="shell"><span class="prompt">$</span> uptime
+{uptimeLine(date, mood.uptime, mood.load)}</pre>
+
+    <header class="head">
+      <h1>{title}</h1>
+      <div class="muted logline">
+        [{isoDate(date)}] <span class="prompt">INFO</span> {format} · {readingTime(rambling.body)} min read
+        {tags.length > 0 && <> · {tags.map((t) => `#${t}`).join(' ')}</>}
+        {draft && <span class="amber"> · DRAFT (not built for production)</span>}
+      </div>
+    </header>
+
+    <div class="prose"><Content /></div>
+
+    <pre class="shell"><span class="prompt">$</span> echo $?
+<span class:list={[exit.code === 0 ? 'prompt' : 'amber']}>{exit.code}</span>{exit.note && <span class="muted">  # {exit.note}</span>}</pre>
+
+    <nav class="post-nav" aria-label="More ramblings">
+      {older ? <a href={url(`ramblings/${older.id}/`)}>« older: {older.data.title}</a> : <span class="muted">« first entry. Before this, the log was blissfully quiet.</span>}
+      {newer ? <a href={url(`ramblings/${newer.id}/`)}>newer: {newer.data.title} »</a> : <a href={url('ramblings/')}>tail -f /var/log/ramblings »</a>}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .rambling { max-width: 760px; display: flex; flex-direction: column; gap: 24px; }
+  .shell {
+    margin: 0; padding: 12px 16px;
+    background: #000; border: 1px solid var(--border);
+    font-family: var(--font-body); font-size: 13px; line-height: 1.6;
+    white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-soft);
+  }
+  .head { display: flex; flex-direction: column; gap: 10px; }
+  .head h1 { font-size: clamp(40px, 7vw, 58px); }
+  .logline { font-size: 13px; }
+  .amber { color: var(--amber); }
+  .post-nav {
+    border-top: 1px dashed var(--border); padding-top: 18px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px;
+  }
+</style>

@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'posts'>;
+export type Rambling = CollectionEntry<'ramblings'>;
 
 /** Prefix a site-relative path with the configured base. */
 export function url(path = ''): string {
@@ -16,6 +17,27 @@ export function url(path = ''): string {
 export async function getPosts(): Promise<Post[]> {
   const all = await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft);
   return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.id.localeCompare(b.id));
+}
+
+/** Published ramblings, newest first. Drafts appear only in dev. */
+export async function getRamblings(): Promise<Rambling[]> {
+  const all = await getCollection('ramblings', ({ data }) => import.meta.env.DEV || !data.draft);
+  return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.id.localeCompare(b.id));
+}
+
+/** Whole days between two dates, counted in London time. */
+export function daysBetween(from: Date, to: Date): number {
+  const day = (d: Date) => {
+    const [y, m, dd] = d.toLocaleDateString('en-CA', { timeZone: 'Europe/London' }).split('-').map(Number);
+    return Date.UTC(y, m - 1, dd);
+  };
+  return Math.max(0, Math.round((day(to) - day(from)) / 86_400_000));
+}
+
+/** A fake `uptime` line: the publish time in London, the mood, and the load average. */
+export function uptimeLine(date: Date, uptime: string, load: [number, number, number]): string {
+  const time = date.toLocaleTimeString('en-GB', { timeZone: 'Europe/London', hour12: false });
+  return ` ${time} up ${uptime},  1 user,  load average: ${load.map((n) => n.toFixed(2)).join(', ')}`;
 }
 
 export function isoDate(d: Date): string {
