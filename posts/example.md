@@ -2,7 +2,7 @@
 # EXAMPLE POST. `draft: true` keeps it out of the built site; it only shows in `npm run dev`.
 # Copy this file to start a new post, rename it (the filename becomes the URL), and delete `draft`.
 title: "Example: taught a spreadsheet to nag about SSL certs"
-date: 2026-12-12
+date: 2026-12-12T14:30:00Z   # publish time in UTC; the time keeps same-day posts in order
 tags: [example, tools]
 summary: "Layout sample only. Not a real project, so nothing here should be quoted."
 stats:

@@ -8,10 +8,14 @@ export function url(path = ''): string {
   return `${base}/${path.replace(/^\//, '')}`;
 }
 
-/** Published posts, newest first. Drafts appear only in dev. */
+/**
+ * Published posts, newest first. Drafts appear only in dev.
+ * Same-day posts need a time in `date` (e.g. 2026-12-18T14:30:00Z) to sort correctly;
+ * if two still tie, the order falls back to the filename so it never flips between builds.
+ */
 export async function getPosts(): Promise<Post[]> {
   const all = await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft);
-  return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.id.localeCompare(b.id));
 }
 
 export function isoDate(d: Date): string {
