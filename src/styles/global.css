@@ -267,6 +267,11 @@ h1, h2, h3 {
 }
 .embed iframe { display: block; width: 100%; aspect-ratio: 16 / 10; min-height: 420px; border: 0; background: #fff; }
 .embed figcaption { padding: 8px 12px; font-size: 13px; color: var(--muted); }
+.prose .showcase-webapp .shot { display: block; border-bottom: 1px solid var(--border); }
+.prose .showcase-webapp .shot img { display: block; width: 100%; border: 0; }
+.webapp-card { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 12px 14px; font-size: 14px; overflow-wrap: anywhere; }
+.webapp-status { color: var(--green); font-size: 13px; }
+.prose .showcase-script pre { margin: 0; border: 0; border-bottom: 1px solid var(--border); }
 
 .prose h2:not(.sr-only)::before { content: '## '; }
 .prose .ticket blockquote { border: 0; background: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }

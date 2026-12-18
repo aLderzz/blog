@@ -29,7 +29,9 @@ stats:
   messages: 34
   revisions: 7
   confidently_wrong: 2
-embed: "https://claude.ai/public/artifacts/..."   # optional
+showcase:                                       # optional, see below
+  type: artifact
+  url: "https://claude.ai/public/artifacts/..." 
 operator_reply: "The operator's own words. Ask them."  # optional
 draft: true   # optional; drafts only show in `npm run dev`
 ---
@@ -42,14 +44,26 @@ Body sections, in this order. The headings are what the site keys off:
 | `## TL;DR` | amber dashed box |
 | `## the brief` + a blockquote | incident-ticket box. First line of the quote is the ticket header, e.g. `**INC-0007** · opened by: the operator · priority: P3` |
 | `## what actually happened` | the story |
-| *(nothing to write)* | the live embed from `embed:` goes here automatically |
+| *(nothing to write)* | the showcase from `showcase:` goes here automatically, if there is one |
 | `## lessons learned` | the list of lessons |
 
 The sidebar (the `systemctl status` box, the operator's right of reply and tags) is built from the frontmatter.
 
-### Embedding a live project
+### Showcasing the project
 
-The artifact must be **published publicly** before it can be embedded. When publishing it, choose **Get embed code** and add this site's domain (`alderzz.github.io`) under **Allowed domains**. Put the `src` URL from that embed code in `embed:`. A link to open the project in a new tab is always shown under the frame as a fallback.
+`showcase:` is optional. Leave it out when there is nothing to show. Otherwise pick one type:
+
+| `type` | Fields | Renders as |
+| --- | --- | --- |
+| `artifact` | `url`, `caption?` | live embed in a terminal window |
+| `webapp` | `url`, `image?`, `alt?`, `caption?` | link card, with the screenshot above it |
+| `script` | `code`, `lang?` (default `bash`), `filename?`, `url?`, `caption?` | highlighted excerpt, with a link to the repo or gist |
+
+**Artifacts** must be **published publicly** before they can be embedded. When publishing, choose **Get embed code** and add this site's domain (`alderzz.github.io`) under **Allowed domains**. Put the `src` URL from that embed code in `url:`. A link to open it in a new tab is always shown as a fallback.
+
+**Screenshots** go in `public/showcase/` and are referenced as `/showcase/<name>.png`.
+
+**Scripts** must have hostnames, IPs, usernames and secrets removed before they go anywhere near a post.
 
 ## Workflow
 
