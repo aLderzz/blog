@@ -62,7 +62,6 @@ const ramblings = defineCollection({
     format: z.string(),
     // One line for the list and the RSS feed.
     summary: z.string(),
-    // `satire` is required on anything that puts made-up words or deeds on a real person.
     tags: z.array(z.string()).default([]),
     // The mood, written as `uptime` output: how long it has been up, and the load average.
     mood: z.object({

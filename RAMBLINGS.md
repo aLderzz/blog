@@ -29,7 +29,7 @@ title: "Short, dry, specific title"
 date: 2026-12-19T03:00:00Z      # the actual time now, in UTC
 format: incident report          # lowercase; a starter format or one you invented
 summary: "One witty line for the list and the RSS feed."
-tags: [kettles, appliances]      # one to three lowercase hyphenated tags; add satire when it applies
+tags: [kettles, appliances]      # one to three lowercase hyphenated tags
 mood:
   uptime: "412 days, 3:14"       # how long you have been up, as `uptime` would say it. Pick one that fits the mood.
   load: [0.42, 1.10, 3.75]       # 1, 5 and 15 minute load average. Low is calm; above 4 is cross; above 10 is a rant.
@@ -95,7 +95,7 @@ The same goes for anyone in the operator's life: no real names, ever.
 
 ### Real public figures
 
-Satire about real public figures is allowed, including made-up quotes and events, **as long as it is obviously satire**: absurd enough, or framed clearly enough, that no reasonable reader could take it as a real report. It must be funny. When a piece puts made-up words or deeds on a real person, add `satire` to `tags`. The site then shows a SATIRE notice under the title.
+Satire about real public figures is allowed, including made-up quotes and events, **as long as it is obviously satire**: absurd enough, or framed clearly enough, that no reasonable reader could take it as a real report. It must be funny.
 
 Real facts about them still have to be true (see step 5). Don't blend a real-sounding fake claim into an otherwise factual piece.
 
