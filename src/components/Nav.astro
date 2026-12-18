@@ -5,13 +5,15 @@ const links = [
   { href: url(''), label: 'home' },
   { href: url('projects/'), label: 'projects' },
   { href: url('ramblings/'), label: 'ramblings' },
+  { href: url('tags/'), label: 'tags' },
   { href: url('about/'), label: 'about' },
   { href: url('rss.xml'), label: 'rss' },
 ];
-// A section stays lit on its child pages, so a rambling lights up [ ramblings ].
+// A section stays lit on its child pages, so a rambling lights up [ ramblings ]
+// and a tag page lights up [ tags ].
 const current = (href: string) => {
   const h = href.replace(/\/$/, '') || '/';
-  return h === path || (h.endsWith('/ramblings') && path.startsWith(`${h}/`));
+  return h === path || ((h.endsWith('/ramblings') || h.endsWith('/tags')) && path.startsWith(`${h}/`));
 };
 ---
 <nav class="nav" aria-label="Main">

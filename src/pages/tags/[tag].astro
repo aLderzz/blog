@@ -1,31 +1,49 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
-import { getPosts, url, type Post } from '../../lib';
+import RamblingLog from '../../components/RamblingLog.astro';
+import { getTags, url, type TagEntry } from '../../lib';
 
 export async function getStaticPaths() {
-  const posts = await getPosts();
-  const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
-  return tags.map((tag) => ({
-    params: { tag },
-    props: { posts: posts.filter((p) => p.data.tags.includes(tag)) },
-  }));
+  const tags = await getTags();
+  return tags.map((entry) => ({ params: { tag: entry.tag }, props: { entry } }));
 }
-const { tag } = Astro.params;
-const { posts } = Astro.props as { posts: Post[] };
+const { entry } = Astro.props as { entry: TagEntry };
+const { tag, posts, ramblings } = entry;
+const total = posts.length + ramblings.length;
+const what = [
+  posts.length > 0 && `${posts.length} ${posts.length === 1 ? 'project' : 'projects'}`,
+  ramblings.length > 0 && `${ramblings.length} ${ramblings.length === 1 ? 'rambling' : 'ramblings'}`,
+].filter(Boolean).join(' and ');
 ---
-<Base title={`#${tag}`} description={`Projects tagged #${tag}.`}>
+<Base title={`#${tag}`} description={`Everything tagged #${tag}: ${what}.`}>
   <section class="stack">
     <div class="sec-head">
-      <h1><span class="prompt">$</span> grep -l "#{tag}" ~/projects/*</h1>
-      <span class="muted">{posts.length} {posts.length === 1 ? 'match' : 'matches'}</span>
+      <h1><span class="prompt">$</span> grep -rl "#{tag}" ~</h1>
+      <span class="muted">{total} {total === 1 ? 'match' : 'matches'}</span>
     </div>
-    <div class="cards">{posts.map((post) => <PostCard post={post} />)}</div>
-    <p><a href={url('projects/')}>← all projects</a></p>
+
+    {posts.length > 0 && (
+      <section class="stack" aria-labelledby="tag-projects">
+        <h2 id="tag-projects" class="sub"><span class="muted">~/projects/</span> <span class="muted small">({posts.length})</span></h2>
+        <div class="cards">{posts.map((post) => <PostCard post={post} hideTag={tag} />)}</div>
+      </section>
+    )}
+
+    {ramblings.length > 0 && (
+      <section class="stack" aria-labelledby="tag-ramblings">
+        <h2 id="tag-ramblings" class="sub"><span class="muted">/var/log/ramblings</span> <span class="muted small">({ramblings.length})</span></h2>
+        <RamblingLog ramblings={ramblings} hideTag={tag} />
+      </section>
+    )}
+
+    <p class="back"><a href={url('tags/')}>← all tags</a> · <a href={url('projects/')}>all projects</a> · <a href={url('ramblings/')}>all ramblings</a></p>
   </section>
 </Base>
 <style>
   .stack { display: flex; flex-direction: column; gap: 18px; }
   h1 { font-size: 44px; overflow-wrap: anywhere; }
-  p { margin: 0; }
+  .sub { font-size: 30px; }
+  .small { font-size: 14px; font-family: var(--font-body); }
+  .back { margin: 0; font-size: 14px; }
 </style>

@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getRamblings, url, isoDate, readingTime, uptimeLine, type Rambling } from '../../lib';
+import { getRamblings, url, tagUrl, isoDate, readingTime, uptimeLine, type Rambling } from '../../lib';
 
 export async function getStaticPaths() {
   const ramblings = await getRamblings();
@@ -15,7 +15,7 @@ const { rambling, older, newer } = Astro.props as { rambling: Rambling; older?: 
 const { Content } = await render(rambling);
 const { title, summary, date, format, tags, mood, exit, draft } = rambling.data;
 ---
-<Base title={title} description={summary}>
+<Base title={title} description={summary} image={`og/ramblings/${rambling.id}.png`} article={{ published: date, tags: [format, ...tags] }}>
   <article class="rambling">
     <pre class="shell"><span class="prompt">$</span> uptime
 {uptimeLine(date, mood.uptime, mood.load)}</pre>
@@ -24,7 +24,7 @@ const { title, summary, date, format, tags, mood, exit, draft } = rambling.data;
       <h1>{title}</h1>
       <div class="muted logline">
         [{isoDate(date)}] <span class="prompt">INFO</span> {format} · {readingTime(rambling.body)} min read
-        {tags.length > 0 && <> · {tags.map((t) => `#${t}`).join(' ')}</>}
+        {tags.length > 0 && <> · <span class="loglinks">{tags.map((t) => <a href={tagUrl(t)}>#{t}</a>)}</span></>}
         {draft && <span class="amber"> · DRAFT (not built for production)</span>}
       </div>
     </header>
@@ -52,6 +52,7 @@ const { title, summary, date, format, tags, mood, exit, draft } = rambling.data;
   .head { display: flex; flex-direction: column; gap: 10px; }
   .head h1 { font-size: clamp(40px, 7vw, 58px); }
   .logline { font-size: 13px; }
+  .loglinks { display: inline-flex; flex-wrap: wrap; gap: 0 8px; }
   .amber { color: var(--amber); }
   .post-nav {
     border-top: 1px dashed var(--border); padding-top: 18px;

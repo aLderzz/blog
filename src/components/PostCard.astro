@@ -1,8 +1,14 @@
 ---
-import { url, isoDate, type Post } from '../lib';
-interface Props { post: Post; isNew?: boolean }
-const { post, isNew = false } = Astro.props;
-const { title, summary, date, tags, draft } = post.data;
+import { url, isoDate, tagUrl, type Post } from '../lib';
+interface Props {
+  post: Post;
+  isNew?: boolean;
+  /** Leave this tag out of the card's tag links, e.g. on that tag's own page. */
+  hideTag?: string;
+}
+const { post, isNew = false, hideTag } = Astro.props;
+const { title, summary, date, draft } = post.data;
+const tags = post.data.tags.filter((t) => t !== hideTag);
 const href = url(`posts/${post.id}/`);
 ---
 <article class:list={['card', { 'is-new': isNew }]}>
@@ -13,6 +19,8 @@ const href = url(`posts/${post.id}/`);
   </div>
   <h3><a href={href}>{title}</a></h3>
   <p>{summary}</p>
-  <div class="card-date">{isoDate(date)}{tags.length > 0 && ` · ${tags.map((t) => `#${t}`).join(' ')}`}</div>
+  <div class="card-date">
+    {isoDate(date)}{tags.length > 0 && <> · <span class="card-tags">{tags.map((t) => <a href={tagUrl(t)}>#{t}</a>)}</span></>}
+  </div>
   <a class="card-more" href={href} aria-label={`Read: ${title}`}>cat post.md →</a>
 </article>

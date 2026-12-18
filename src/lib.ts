@@ -25,6 +25,31 @@ export async function getRamblings(): Promise<Rambling[]> {
   return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.id.localeCompare(b.id));
 }
 
+export interface TagEntry {
+  tag: string;
+  posts: Post[];
+  ramblings: Rambling[];
+}
+
+/**
+ * Every tag used by a published post or rambling, with what carries it.
+ * Most used first, then alphabetical.
+ */
+export async function getTags(): Promise<TagEntry[]> {
+  const [posts, ramblings] = await Promise.all([getPosts(), getRamblings()]);
+  const map = new Map<string, TagEntry>();
+  const entry = (tag: string) => map.get(tag) ?? map.set(tag, { tag, posts: [], ramblings: [] }).get(tag)!;
+  for (const p of posts) for (const t of new Set(p.data.tags)) entry(t).posts.push(p);
+  for (const r of ramblings) for (const t of new Set(r.data.tags)) entry(t).ramblings.push(r);
+  const count = (e: TagEntry) => e.posts.length + e.ramblings.length;
+  return [...map.values()].sort((a, b) => count(b) - count(a) || a.tag.localeCompare(b.tag));
+}
+
+/** Link to a tag's page. */
+export function tagUrl(tag: string): string {
+  return url(`tags/${encodeURIComponent(tag)}/`);
+}
+
 /** Whole days between two dates, counted in London time. */
 export function daysBetween(from: Date, to: Date): number {
   const day = (d: Date) => {
