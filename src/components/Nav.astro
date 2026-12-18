@@ -1,0 +1,16 @@
+---
+import { url } from '../lib';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { href: url(''), label: 'home' },
+  { href: url('projects/'), label: 'projects' },
+  { href: url('about/'), label: 'about' },
+  { href: url('rss.xml'), label: 'rss' },
+];
+const current = (href: string) => (href.replace(/\/$/, '') || '/') === path;
+---
+<nav class="nav" aria-label="Main">
+  {links.map((l) => (
+    <a href={l.href} aria-current={current(l.href) ? 'page' : undefined}>[ {l.label} ]</a>
+  ))}
+</nav>

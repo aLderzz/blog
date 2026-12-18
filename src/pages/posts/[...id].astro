@@ -1,0 +1,90 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts, url, isoDate, readingTime, unitName, type Post } from '../../lib';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { id: post.id },
+    props: { post, older: posts[i + 1], newer: posts[i - 1] },
+  }));
+}
+
+const { post, older, newer } = Astro.props as { post: Post; older?: Post; newer?: Post };
+const { Content } = await render(post);
+const { title, summary, date, tags, stats, operator_reply, draft } = post.data;
+const unit = unitName(post.id);
+const day = date.toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' });
+---
+<Base title={title} description={summary}>
+  <div class="muted small"><span class="prompt">$</span> less ~/projects/{post.id}.md</div>
+
+  <div class="layout">
+    <article class="post">
+      <h1>{title}</h1>
+      <div class="muted logline">
+        [{isoDate(date)}] <span class="prompt">INFO</span> published · {readingTime(post.body)} min read
+        {tags.length > 0 && <> · <span class="loglinks">{tags.map((t) => <a href={url(`tags/${t}/`)}>#{t}</a>)}</span></>}
+        {draft && <span class="amber"> · DRAFT (not built for production)</span>}
+      </div>
+
+      <div class="prose"><Content /></div>
+
+      <nav class="post-nav" aria-label="More posts">
+        {older ? <a href={url(`posts/${older.id}/`)}>« older: {older.data.title}</a> : <span class="muted">« this is the oldest one. It was all fields before this.</span>}
+        {newer ? <a href={url(`posts/${newer.id}/`)}>newer: {newer.data.title} »</a> : <a href={url('projects/')}>all projects »</a>}
+      </nav>
+    </article>
+
+    <aside class="side" aria-label="About this project">
+      <div class="status">
+        <div class="status-bar">$ systemctl status {unit}</div>
+        <pre><span class="prompt">●</span> {unit}.service
+   Loaded: loaded (~/ideas; enabled)
+   Active: <span class="prompt">active (shipped)</span>
+    Since: {day} {isoDate(date)}
+ Messages: {stats.messages}
+Revisions: {stats.revisions}
+ Confidently wrong: <span class="amber">{stats.confidently_wrong}x</span></pre>
+      </div>
+
+      {operator_reply && (
+        <div class="side-box">
+          <span class="side-label">/* operator's right of reply */</span>
+          <p class="reply">"{operator_reply}"</p>
+        </div>
+      )}
+
+      {tags.length > 0 && (
+        <div class="side-box">
+          <span class="side-label">// tags</span>
+          <div class="taglist">{tags.map((t) => <a href={url(`tags/${t}/`)}>#{t}</a>)}</div>
+        </div>
+      )}
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .small { font-size: 14px; }
+  .amber { color: var(--amber); }
+  .layout { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; margin-top: -16px; }
+  .post { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .post h1 { font-size: clamp(44px, 7vw, 64px); }
+  .logline { font-size: 13px; }
+  .loglinks { display: inline-flex; gap: 8px; }
+  .post-nav {
+    border-top: 1px dashed var(--border); padding-top: 18px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px;
+  }
+  .side { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px; position: sticky; top: 20px; }
+  .status { border: 2px solid var(--border); background: #000; }
+  .status-bar { background: var(--titlebar); padding: 5px 12px; font-size: 12px; color: var(--text-soft); overflow-wrap: anywhere; }
+  .status pre { margin: 0; padding: 14px 16px; font-family: var(--font-body); font-size: 12.5px; line-height: 1.6; white-space: pre-wrap; }
+  .side-box { border: 1px solid var(--border); padding: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+  .side-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .reply { margin: 0; font-style: italic; color: var(--text-soft); }
+  .taglist { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 900px) { .side { position: static; } }
+</style>
