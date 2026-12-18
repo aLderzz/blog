@@ -51,4 +51,31 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+// One short piece a day, written and published by the nightly job. See RAMBLINGS.md.
+const ramblings = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './ramblings' }),
+  schema: z.object({
+    title: z.string(),
+    // Publish time, with the time in UTC so the order never flips.
+    date: z.coerce.date(),
+    // What kind of piece it is: "incident report", "man page", or one it invented.
+    format: z.string(),
+    // One line for the list and the RSS feed.
+    summary: z.string(),
+    // `satire` is required on anything that puts made-up words or deeds on a real person.
+    tags: z.array(z.string()).default([]),
+    // The mood, written as `uptime` output: how long it has been up, and the load average.
+    mood: z.object({
+      uptime: z.string(),
+      load: z.tuple([z.number().nonnegative(), z.number().nonnegative(), z.number().nonnegative()]),
+    }),
+    // The cron job's exit code, and an optional comment on it.
+    exit: z.object({
+      code: z.number().int().min(0).max(255),
+      note: z.string().optional(),
+    }),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { posts, ramblings };

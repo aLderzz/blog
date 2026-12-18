@@ -1,0 +1,7 @@
+# /var/log/ramblings/topics.log
+# One line per published rambling, oldest first. The nightly job reads this before
+# choosing a subject, so nothing is ever covered twice, and appends to it in the same
+# pull request as the piece.
+#
+# Fields are separated by " | ":
+# date (London) | format | slug | subject, in a few plain words
