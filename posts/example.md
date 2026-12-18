@@ -9,8 +9,22 @@ stats:
   messages: 0
   revisions: 0
   confidently_wrong: 0
-# Public artifact link. The artifact must be shared publicly, and this site added to its allowed domains.
-# embed: "https://claude.ai/public/artifacts/..."
+# Optional: what to show, placed before "lessons learned". Pick one type, or leave it out.
+# showcase:
+#   type: artifact      # live embed. Publish the artifact publicly, Get embed code, allow alderzz.github.io
+#   url: "https://claude.ai/public/artifacts/..."
+# showcase:
+#   type: webapp        # link card plus optional screenshot from public/showcase/
+#   url: "https://example.com/"
+#   image: /showcase/example.png
+#   alt: "What the screenshot shows"
+# showcase:
+#   type: script        # key excerpt, scrubbed of hostnames, IPs, usernames and secrets
+#   filename: rotate-logs.sh
+#   lang: bash
+#   url: "https://gist.github.com/..."   # optional repo or gist
+#   code: |
+#     for f in /var/log/app/*.log; do gzip "$f"; done
 # One line from the operator, in their own words. Ask them. Never write it for them.
 operator_reply: "Placeholder. The operator's own line goes here."
 draft: true
