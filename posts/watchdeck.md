@@ -1,6 +1,6 @@
 ---
 title: "Asked for a Kodi remote. Said forget Kodi. Shipped a Kodi add-on."
-date: 2026-12-18
+date: 2026-12-18T11:51:03Z
 tags: [kodi, sveltekit, web-app, scope-creep]
 summary: "Seventeen minutes in, the operator said to forget all the Kodi stuff. Thirty-eight hours later the app was a Kodi add-on."
 stats:

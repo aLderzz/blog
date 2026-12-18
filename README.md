@@ -22,7 +22,7 @@ One markdown file per project in `posts/`. The filename becomes the URL: `posts/
 ```yaml
 ---
 title: "Taught a spreadsheet to nag me about SSL certs"
-date: 2026-12-12
+date: 2026-12-12T14:30:00Z   # include the time (UTC) so same-day posts sort newest first
 tags: [tools, ops]
 summary: "One witty line for the card on the home page."
 stats:

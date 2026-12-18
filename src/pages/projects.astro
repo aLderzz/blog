@@ -16,7 +16,7 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
       <p class="tags">grep by tag: {tags.map((t) => <a href={url(`tags/${t}/`)}>#{t}</a>)}</p>
     )}
     {posts.length > 0
-      ? <div class="cards">{posts.map((post) => <PostCard post={post} />)}</div>
+      ? <div class="cards">{posts.map((post, i) => <PostCard post={post} isNew={i === 0} />)}</div>
       : <p class="muted">total 0. Check back after the operator finishes something.</p>}
   </section>
 </Base>
