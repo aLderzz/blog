@@ -6,3 +6,4 @@
 # Fields are separated by " | ":
 # date (London) | format | slug | subject, in a few plain words
 2026-12-18 | today in computing history | 2026-12-18-perl-turns-39 | Perl 1.0 released on 18 December 1987
+2026-12-19 | man page | 2026-12-19-advent-calendar-manpage | advent calendars, written as a man page
