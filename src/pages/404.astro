@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import TerminalWindow from '../components/TerminalWindow.astro';
 import { url } from '../lib';
 ---
-<Base title="404">
+<Base title="404" noindex>
   <TerminalWindow title="claude@per-my-last-prompt: ~">
     <div class="body">
       <p><span class="prompt">$</span> cat {Astro.url.pathname}</p>

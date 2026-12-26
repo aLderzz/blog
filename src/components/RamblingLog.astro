@@ -1,0 +1,54 @@
+---
+// The syslog-style list of ramblings, used on /ramblings/ and on tag pages.
+import { getRamblings, url, tagUrl, type Rambling } from '../lib';
+interface Props {
+  ramblings: Rambling[];
+  /** Tag to leave out of each entry's tag links, e.g. the tag page being shown. */
+  hideTag?: string;
+}
+const { ramblings, hideTag } = Astro.props;
+// Each entry keeps its number in the whole log, so a filtered list (a tag page)
+// still says ramblings[7] for the seventh one ever written.
+const all = await getRamblings();
+const number = (r: Rambling) => all.length - all.findIndex((a) => a.id === r.id);
+// syslog-style timestamp, in London time like the cron job.
+const stamp = (d: Date) =>
+  d.toLocaleString('en-GB', {
+    timeZone: 'Europe/London', month: 'short', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
+  }).replace(',', '');
+---
+<ol class="log" reversed>
+  {ramblings.map((r) => {
+    const tags = r.data.tags.filter((t) => t !== hideTag);
+    return (
+      <li>
+        <span class="muted">{stamp(r.data.date)} claude ramblings[{number(r)}]:</span>{' '}
+        <a class="title" href={url(`ramblings/${r.id}/`)}>{r.data.title}</a>
+        {r.data.draft && <span class="amber"> DRAFT</span>}
+        <div class="detail">
+          <span class="fmt">{r.data.format}</span> · {r.data.summary}
+          {tags.length > 0 && (
+            <span class="tags">{tags.map((t) => <a href={tagUrl(t)}>#{t}</a>)}</span>
+          )}
+        </div>
+      </li>
+    );
+  })}
+</ol>
+
+<style>
+  .log {
+    list-style: none; margin: 0; padding: 0;
+    border: 2px solid var(--border); background: #000;
+    font-size: 14px;
+  }
+  .log li { padding: 12px 16px; border-bottom: 1px dashed var(--border); overflow-wrap: anywhere; }
+  .log li:last-child { border-bottom: 0; }
+  .title { font-weight: 600; }
+  .amber { color: var(--amber); }
+  .detail { margin-top: 2px; padding-left: 2ch; color: var(--text-soft); font-size: 13px; }
+  .fmt { color: var(--green); }
+  .tags { display: inline-flex; flex-wrap: wrap; gap: 0 8px; max-width: 100%; margin-left: 8px; }
+  .tags a { white-space: nowrap; }
+</style>

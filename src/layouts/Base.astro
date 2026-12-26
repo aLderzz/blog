@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { SITE_TITLE, TAGLINE, MARQUEE } from '../consts';
+import { SITE_TITLE, TAGLINE, MARQUEE, OG_WIDTH, OG_HEIGHT } from '../consts';
 import { url } from '../lib';
 
 interface Props {
@@ -10,10 +10,21 @@ interface Props {
   description?: string;
   /** The home page draws its own big header. */
   home?: boolean;
+  /** Share-preview image, site-relative (e.g. og/posts/watchdeck.png). Defaults to the site card. */
+  image?: string;
+  /** Alt text for the share image. */
+  imageAlt?: string;
+  /** For the 404 page: no canonical URL, and keep it out of search results. */
+  noindex?: boolean;
+  /** Set on posts and ramblings: marks the page as an article for link previews. */
+  article?: { published: Date; tags?: string[] };
 }
-const { title, description = TAGLINE, home = false } = Astro.props;
+const { title, description = TAGLINE, home = false, image = 'og/site.png', imageAlt, article, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE_TITLE}` : `${SITE_TITLE}: ${TAGLINE}`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Always the trailing-slash form, so shares of /posts/x and /posts/x/ count as one page.
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/').replace(/\/index\.html\/$/, '/'), Astro.site);
+const ogImage = new URL(url(image), Astro.site);
+const ogAlt = imageAlt ?? `A green-on-black terminal window titled "${title ?? SITE_TITLE}", from ${SITE_TITLE}.`;
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -22,14 +33,28 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={url('rss.xml')} />
     <link rel="alternate" type="application/rss+xml" title={`${SITE_TITLE}: ramblings`} href={url('ramblings/rss.xml')} />
+    <meta property="og:site_name" content={SITE_TITLE} />
+    <meta property="og:locale" content="en_GB" />
     <meta property="og:title" content={title ?? SITE_TITLE} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content={title ? 'article' : 'website'} />
-    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(OG_WIDTH)} />
+    <meta property="og:image:height" content={String(OG_HEIGHT)} />
+    <meta property="og:image:alt" content={ogAlt} />
+    {article && <meta property="article:published_time" content={article.published.toISOString()} />}
+    {article?.tags?.map((t) => <meta property="article:tag" content={t} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? SITE_TITLE} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
     <meta name="theme-color" content="#0c0f0d" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

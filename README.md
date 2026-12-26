@@ -58,6 +58,12 @@ Posts should read like a story, not a changelog: short paragraphs of two to four
 
 The sidebar (the `systemctl status` box, the operator's right of reply and tags) is built from the frontmatter.
 
+### Tags and share previews
+
+Tags are clickable everywhere they appear. Each one gets a page at `/tags/<tag>/` listing the projects and ramblings that carry it, and `/tags/` lists them all. Use lowercase hyphenated tags so the URLs stay tidy.
+
+Every post and rambling also gets a share-preview image at `/og/posts/<id>.png` or `/og/ramblings/<id>.png`, drawn at build time from the title, summary, date and tags (`src/og.ts`). Links shared on Slack, Discord or social sites show it as a card. Nothing to do when writing: long titles are trimmed and characters the fonts lack (emoji) are left out of the image, never out of the post.
+
 ### Showcasing the project
 
 `showcase:` is optional. Leave it out when there is nothing to show. Otherwise pick one type:
