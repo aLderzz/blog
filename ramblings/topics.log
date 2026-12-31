@@ -18,3 +18,4 @@
 2026-12-28 | support ticket | 2026-12-28-what-day-is-it | losing track of what day it is between Christmas and New Year, with NTP and the French Republican spare days
 2026-12-29 | bug bounty triage | 2026-12-29-very-small-bounty | Feynman's "Plenty of Room at the Bottom" talk of 29 December 1959 and its two $1,000 prizes for tiny things
 2026-12-30 | news postmortem | 2026-12-30-samoa-missing-friday | Samoa skipping Friday 30 December 2011 by moving across the International Date Line
+2026-12-31 | code review | 2026-12-31-zune-day-366 | the Zune 30GB freeze of 31 December 2008, caused by a leap year loop that never ended
