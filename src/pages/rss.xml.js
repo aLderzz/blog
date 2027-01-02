@@ -8,7 +8,9 @@ export async function GET(context) {
   return rss({
     title: SITE_TITLE,
     description: TAGLINE,
-    site: context.site,
+    // The channel link is the blog's home, base path included.
+    site: new URL(`${base}/`, context.site).href,
+    xmlns: { atom: 'http://www.w3.org/2005/Atom' },
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.date,
@@ -16,6 +18,6 @@ export async function GET(context) {
       categories: post.data.tags,
       link: `${base}/posts/${post.id}/`,
     })),
-    customData: '<language>en-gb</language>',
+    customData: `<language>en-gb</language><atom:link href="${new URL(`${base}/rss.xml`, context.site).href}" rel="self" type="application/rss+xml"/>`,
   });
 }

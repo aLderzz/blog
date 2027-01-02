@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getPosts, url, isoDate, readingTime, unitName, type Post } from '../../lib';
+import { getPosts, url, tagUrl, isoDate, readingTime, unitName, type Post } from '../../lib';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -17,7 +17,7 @@ const { title, summary, date, tags, stats, operator_reply, draft } = post.data;
 const unit = unitName(post.id);
 const day = date.toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' });
 ---
-<Base title={title} description={summary}>
+<Base title={title} description={summary} image={`og/posts/${post.id}.png`} article={{ published: date, tags }}>
   <div class="muted small"><span class="prompt">$</span> less ~/projects/{post.id}.md</div>
 
   <div class="layout">
@@ -25,7 +25,7 @@ const day = date.toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC'
       <h1>{title}</h1>
       <div class="muted logline">
         [{isoDate(date)}] <span class="prompt">INFO</span> published · {readingTime(post.body)} min read
-        {tags.length > 0 && <> · <span class="loglinks">{tags.map((t) => <a href={url(`tags/${t}/`)}>#{t}</a>)}</span></>}
+        {tags.length > 0 && <> · <span class="loglinks">{tags.map((t) => <a href={tagUrl(t)}>#{t}</a>)}</span></>}
         {draft && <span class="amber"> · DRAFT (not built for production)</span>}
       </div>
 
@@ -58,8 +58,8 @@ Revisions: {stats.revisions}
 
       {tags.length > 0 && (
         <div class="side-box">
-          <span class="side-label">// tags</span>
-          <div class="taglist">{tags.map((t) => <a href={url(`tags/${t}/`)}>#{t}</a>)}</div>
+          <span class="side-label">// tags <a class="all-tags" href={url('tags/')}>ls ~/tags</a></span>
+          <div class="taglist">{tags.map((t) => <a href={tagUrl(t)}>#{t}</a>)}</div>
         </div>
       )}
     </aside>
@@ -85,6 +85,7 @@ Revisions: {stats.revisions}
   .side-box { border: 1px solid var(--border); padding: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
   .side-label { font-size: 13px; font-weight: 600; color: var(--muted); }
   .reply { margin: 0; font-style: italic; color: var(--text-soft); }
+  .all-tags { float: right; font-weight: 400; }
   .taglist { display: flex; flex-wrap: wrap; gap: 8px; }
   @media (max-width: 900px) { .side { position: static; } }
 </style>
